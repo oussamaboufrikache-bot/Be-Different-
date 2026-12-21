@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,8 +14,8 @@ header{height:75px;background:#111;color:white;display:flex;align-items:center;j
 .logo span{color:#c5a76b}
 nav{display:flex;gap:28px}
 nav a{color:white;text-decoration:none;font-size:12px;letter-spacing:1px}
-.cart{border:1px solid #b99b57;padding:10px 15px;color:#d7bd86}
-.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600') center/cover;display:flex;align-items:center;padding:8%;color:white}
+.cart{border:1px solid #b99b57;padding:10px 15px;color:#d7bd86;text-decoration:none}
+.hero{min-height:570px;background:linear-gradient(135deg,#111,#2a2418);display:flex;align-items:center;padding:8%;color:white}
 .hero-content{max-width:600px}
 .eyebrow{color:#d5b779;letter-spacing:5px;font-size:12px}
 h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,90px);font-weight:400;line-height:1.05;margin:25px 0}
@@ -25,11 +24,12 @@ h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,90px);font-weight:400;line
 .section{padding:75px 7%}
 .section-title{text-align:center;font-family:Georgia,serif;font-size:35px;font-weight:400}
 .subtitle{text-align:center;color:#777;font-size:12px;letter-spacing:3px;margin:12px 0 40px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:25px;justify-content:center}
 .product{background:white;padding-bottom:20px}
-.product img{width:100%;height:370px;object-fit:cover}
+.ph{width:100%;height:370px;background:#e8e4da}
 .product h3{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:18px 15px 8px}
-.product p{margin:0 15px;color:#9c804c;font-size:14px}
+.price{margin:0 15px;color:#9c804c;font-size:18px;font-weight:bold}
+.sizes{margin:8px 15px 0;color:#777;font-size:13px;letter-spacing:1px}
 .story{background:#111;color:white;text-align:center;padding:85px 10%}
 .story h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin-bottom:20px}
 .story p{color:#bbb;line-height:1.9;max-width:650px;margin:auto}
@@ -41,9 +41,10 @@ header{padding:0 5%;height:68px}
 .logo{font-size:19px}
 nav{display:none}
 .hero{min-height:520px}
-.products{grid-template-columns:1fr 1fr;gap:12px}
-.product img{height:240px}
+.products{grid-template-columns:repeat(auto-fit,minmax(150px,240px));gap:12px}
+.ph{height:280px}
 .product h3{font-size:16px}
+.price{font-size:16px}
 .section{padding:55px 5%}
 }
 </style>
@@ -71,19 +72,10 @@ nav{display:none}
 <p class="subtitle">THE BE DIFFERENT COLLECTION</p>
 <div class="products">
 <div class="product">
-<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600" alt="Premium menswear">
-<h3>Essential Collection</h3>
-<p>Discover our style</p>
-</div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600" alt="Elegant menswear">
-<h3>Modern Elegance</h3>
-<p>Discover our style</p>
-</div>
-<div class="product">
-<img src="https://images.unsplash.com/photo-1618354691229-88d47f285158?w=600" alt="Men's fashion">
-<h3>Daily Essentials</h3>
-<p>Discover our style</p>
+<div class="ph"></div>
+<h3>Vest Boss Premium</h3>
+<p class="price">14,800 DA</p>
+<p class="sizes">SIZES: S - M - L - XL - 2XL</p>
 </div>
 </div>
 </section>
@@ -98,4 +90,3 @@ nav{display:none}
 </footer>
 </body>
 </html>
-create be Different homepage
