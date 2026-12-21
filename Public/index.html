@@ -24,12 +24,17 @@ h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,90px);font-weight:400;line
 .section{padding:75px 7%}
 .section-title{text-align:center;font-family:Georgia,serif;font-size:35px;font-weight:400}
 .subtitle{text-align:center;color:#777;font-size:12px;letter-spacing:3px;margin:12px 0 40px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,320px));gap:25px;justify-content:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,340px));gap:25px;justify-content:center}
 .product{background:white;padding-bottom:20px}
-.ph{width:100%;height:370px;background:#e8e4da}
+.product img{width:100%;height:420px;object-fit:cover;display:block;background:#e8e4da}
 .product h3{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:18px 15px 8px}
 .price{margin:0 15px;color:#9c804c;font-size:18px;font-weight:bold}
 .sizes{margin:8px 15px 0;color:#777;font-size:13px;letter-spacing:1px}
+.colors{margin:14px 15px 0;display:flex;align-items:center;gap:10px}
+.colors span{font-size:12px;color:#555;letter-spacing:1px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid #ccc;cursor:pointer;padding:0}
+.dot.active{border:2px solid #b99b57;box-shadow:0 0 0 2px white inset}
+.cname{margin:8px 15px 0;font-size:13px;color:#171717;letter-spacing:1px}
 .story{background:#111;color:white;text-align:center;padding:85px 10%}
 .story h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin-bottom:20px}
 .story p{color:#bbb;line-height:1.9;max-width:650px;margin:auto}
@@ -41,10 +46,9 @@ header{padding:0 5%;height:68px}
 .logo{font-size:19px}
 nav{display:none}
 .hero{min-height:520px}
-.products{grid-template-columns:repeat(auto-fit,minmax(150px,240px));gap:12px}
-.ph{height:280px}
-.product h3{font-size:16px}
-.price{font-size:16px}
+.products{grid-template-columns:1fr;gap:12px}
+.product img{height:380px}
+.product h3{font-size:18px}
 .section{padding:55px 5%}
 }
 </style>
@@ -72,10 +76,17 @@ nav{display:none}
 <p class="subtitle">THE BE DIFFERENT COLLECTION</p>
 <div class="products">
 <div class="product">
-<div class="ph"></div>
+<img id="vestImg" src="IMG_0060.jpeg" alt="Vest Boss Premium">
 <h3>Vest Boss Premium</h3>
 <p class="price">14,800 DA</p>
 <p class="sizes">SIZES: S - M - L - XL - 2XL</p>
+<div class="colors">
+<span>COLOR:</span>
+<button class="dot active" style="background:#111" data-img="IMG_0060.jpeg" data-name="Black" aria-label="Black"></button>
+<button class="dot" style="background:#d8c8a8" data-img="IMG_0059.jpeg" data-name="Beige" aria-label="Beige"></button>
+<button class="dot" style="background:#4b5a3a" data-img="IMG_0058.jpeg" data-name="Olive Green" aria-label="Olive Green"></button>
+</div>
+<p class="cname" id="colorName">Black</p>
 </div>
 </div>
 </section>
@@ -88,5 +99,16 @@ nav{display:none}
 <p>NOT FOR EVERYONE.</p>
 <p>© 2026 BE DIFFERENT. ALL RIGHTS RESERVED.</p>
 </footer>
+<script>
+var dots=document.querySelectorAll('.dot');
+dots.forEach(function(d){
+d.addEventListener('click',function(){
+document.getElementById('vestImg').src=d.getAttribute('data-img');
+document.getElementById('colorName').textContent=d.getAttribute('data-name');
+dots.forEach(function(x){x.classList.remove('active')});
+d.classList.add('active');
+});
+});
+</script>
 </body>
 </html>
