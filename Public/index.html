@@ -29,12 +29,14 @@ h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,90px);font-weight:400;line
 .product img{width:100%;height:420px;object-fit:cover;display:block;background:#e8e4da}
 .product h3{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:18px 15px 8px}
 .price{margin:0 15px;color:#9c804c;font-size:18px;font-weight:bold}
-.sizes{margin:8px 15px 0;color:#777;font-size:13px;letter-spacing:1px}
-.colors{margin:14px 15px 0;display:flex;align-items:center;gap:10px}
-.colors span{font-size:12px;color:#555;letter-spacing:1px}
+.row{margin:14px 15px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.row span{font-size:12px;color:#555;letter-spacing:1px;margin-right:4px}
 .dot{width:30px;height:30px;border-radius:50%;border:2px solid #ccc;cursor:pointer;padding:0}
 .dot.active{border:2px solid #b99b57;box-shadow:0 0 0 2px white inset}
+.sz{min-width:42px;height:34px;border:1px solid #ccc;background:white;color:#171717;font-size:13px;cursor:pointer;padding:0 8px}
+.sz.active{background:#111;color:#d7bd86;border-color:#111}
 .cname{margin:8px 15px 0;font-size:13px;color:#171717;letter-spacing:1px}
+.order{display:block;margin:20px 15px 0;background:#25d366;color:#fff;text-align:center;text-decoration:none;padding:15px;font-size:13px;letter-spacing:2px;font-weight:bold}
 .story{background:#111;color:white;text-align:center;padding:85px 10%}
 .story h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin-bottom:20px}
 .story p{color:#bbb;line-height:1.9;max-width:650px;margin:auto}
@@ -79,14 +81,22 @@ nav{display:none}
 <img id="vestImg" src="IMG_0060.jpeg" alt="Vest Boss Premium">
 <h3>Vest Boss Premium</h3>
 <p class="price">14,800 DA</p>
-<p class="sizes">SIZES: S - M - L - XL - 2XL</p>
-<div class="colors">
+<div class="row">
+<span>SIZE:</span>
+<button class="sz" data-s="S">S</button>
+<button class="sz" data-s="M">M</button>
+<button class="sz" data-s="L">L</button>
+<button class="sz" data-s="XL">XL</button>
+<button class="sz" data-s="2XL">2XL</button>
+</div>
+<div class="row">
 <span>COLOR:</span>
 <button class="dot active" style="background:#111" data-img="IMG_0060.jpeg" data-name="Black" aria-label="Black"></button>
 <button class="dot" style="background:#d8c8a8" data-img="IMG_0059.jpeg" data-name="Beige" aria-label="Beige"></button>
 <button class="dot" style="background:#4b5a3a" data-img="IMG_0058.jpeg" data-name="Olive Green" aria-label="Olive Green"></button>
 </div>
 <p class="cname" id="colorName">Black</p>
+<a class="order" id="orderBtn" href="#" target="_blank" rel="noopener">ORDER NOW ON WHATSAPP</a>
 </div>
 </div>
 </section>
@@ -100,15 +110,38 @@ nav{display:none}
 <p>© 2026 BE DIFFERENT. ALL RIGHTS RESERVED.</p>
 </footer>
 <script>
+var PHONE='213668556249';
+var color='Black';
+var size='';
 var dots=document.querySelectorAll('.dot');
+var szs=document.querySelectorAll('.sz');
+function updateOrder(){
+var msg='Hello BE DIFFERENT, I would like to order:\n'
++'Product: Vest Boss Premium\n'
++'Color: '+color+'\n'
++'Size: '+(size||'(please confirm)')+'\n'
++'Price: 14,800 DA';
+document.getElementById('orderBtn').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+}
 dots.forEach(function(d){
 d.addEventListener('click',function(){
 document.getElementById('vestImg').src=d.getAttribute('data-img');
-document.getElementById('colorName').textContent=d.getAttribute('data-name');
+color=d.getAttribute('data-name');
+document.getElementById('colorName').textContent=color;
 dots.forEach(function(x){x.classList.remove('active')});
 d.classList.add('active');
+updateOrder();
 });
 });
+szs.forEach(function(s){
+s.addEventListener('click',function(){
+size=s.getAttribute('data-s');
+szs.forEach(function(x){x.classList.remove('active')});
+s.classList.add('active');
+updateOrder();
+});
+});
+updateOrder();
 </script>
 </body>
 </html>
